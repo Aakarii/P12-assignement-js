@@ -4,7 +4,7 @@ let products;
 fetch(`data/${folderName}/products.json`)
   .then(res => res.json())
   .then(data => {
-    console.log(data);
+    console.log(data)
     products = data.products
 
   // Ecrivez ici le code à exécuter pour afficher les produits dans la page HTML
@@ -15,8 +15,7 @@ fetch(`data/${folderName}/products.json`)
   // pour chaque produit de mon tableau 
   // j'appelle createproductCard et j'ajoute la carte dans la section 
   products.forEach(p => { 
-    section.innerHTML += createProductCard(p)
-    
+    section.insertAdjacentHTML("beforeend", createProductCard(p))
   })
 
 
@@ -28,7 +27,7 @@ fetch(`data/${folderName}/products.json`)
     // j'écoute le changement sur le menu déroulant
     selectTri.addEventListener("change", () => {
 
-      // je crée une seule copie de products avant les if
+      // je crée un tab de products avant les if
       let tabTrie = products
 
       // je trie cette même variable selon l'option choisie
@@ -55,27 +54,30 @@ fetch(`data/${folderName}/products.json`)
       // je vide la section et j'affiche "tabTrie" 
       section.innerHTML = ""
       tabTrie.forEach(p => {
-        section.innerHTML += createProductCard(p)
-      
+        section.insertAdjacentHTML("beforeend", createProductCard(p))
       })
 
     })
 
-    // je récupère tous les boutons favoris qui viennent d'être créés dans la page
-    let boutonsFavoris = document.querySelectorAll(".favorite-button")
+    
 
-    // pour chacun des boutons favoris :
-    boutonsFavoris.forEach(bouton => {
-      // j'écoute le clic sur le bouton
-      bouton.addEventListener("click", () => {
-        // je cherche la carte produit parente la plus proche
+
+
+    
+    // j'écoute le clic directement sur la section (qui n'est jamais détruite au tri)
+    section.addEventListener("click", (event) => {
+      // je vérifie si on a cliqué sur le bouton favori (ou sur l'icône cœur à l'intérieur)
+      let bouton = event.target.closest(".favorite-button")
+
+      if (bouton) {
         let carte = bouton.closest(".product-card")
-        // j'ajoute ou je retire la classe "is-favorite" sur cette carte
         carte.classList.toggle("is-favorite")
-      })
+      }
     })
 
+
     })
+  
 
 
 
@@ -89,7 +91,7 @@ fetch(`data/${folderName}/products.json`)
 // Retour : la chaîne HTML de la carte
 function createProductCard(product) {
   let template = `<article class="product-card">
-          <a href="product.html" class="product-link">
+          <a href="product.html?id=${product.id}" class="product-link">
             <div class="product-image">
               <img src="${product.thumbnail}" alt="${product.title}, vue de face">
 

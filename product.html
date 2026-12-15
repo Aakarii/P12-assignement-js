@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="product.css">
+  <script src="product.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -29,12 +30,13 @@
   <main class="product-page container">
     <nav class="product-breadcrumb" aria-label="Fil d’Ariane">
       <ol>
-        <li><a href="index.html">Accueil</a></li>
+        <li><a href="product.html?id=${product.id}">Accueil</a></li>
         <li><a href="index.html#produits">Smartphones</a></li>
         <li aria-current="page">iPhone 5s</li>
       </ol>
     </nav>
 
+    <!--
     <article class="product-layout" aria-labelledby="product-title">
       <section class="product-gallery" aria-label="Images du produit">
         <div class="product-main-image">
@@ -79,7 +81,9 @@
         <p class="product-reference">Référence produit : 121</p>
       </section>
     </article>
+  -->
   </main>
+
 
   <footer class="site-footer" id="contact">
     <div class="container footer-content flex flex-wrap space-between">
