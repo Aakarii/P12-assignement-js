@@ -28,13 +28,17 @@ else {
 
 
 // j'écoute le click directement sur la section pour pouvoir retirer un favori 
-section.addEventListener("click", (event) => {
+let boutons = document.querySelectorAll(".favorite-button")
+boutons.forEach(btn=>{
+    btn.addEventListener("click", (event) => {
     // je vérifie si on a cliqué sur le bouton favori
-    let bouton = event.target.closest(".favorite-button")
+    // source MDN - event.target récupère l'élément précis qui a été cliqué
+    // source MDN - closest remonte dans les parents pour vérifier si l'élément cliqué fait partie du bouton favori sinon retourne rien 
+    let carte = btn.closest(".product-card")
 
-    if (bouton) {
+    
         // je récupère la carte de produit parente
-        let carte = bouton.closest(".product-card")
+        
         // je récupère l'id du produit
         let productId = Number(carte.dataset.id)
         // je supprime ce produit du localStorage
@@ -52,8 +56,10 @@ section.addEventListener("click", (event) => {
             section.innerHTML = "<p>Vous n'avez aucun smartphone en favori pour le moment.</p>"
         }
 
-    }
+    })
 })
+
+
 
 
 

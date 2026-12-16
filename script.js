@@ -69,6 +69,7 @@ fetch(`data/${folderName}/products.json`)
 
 
     // je récupère tout les boutons qui on name=brand
+    // MDN - sélectionne tous les boutons radio (inputs) ayant l'attribut name="brand" dans la page
     let radiosMarque = document.querySelectorAll('input[name="brand"]')
     // je parcours chaque bouton radio de ma liste
     radiosMarque.forEach(radio => {
@@ -113,7 +114,7 @@ fetch(`data/${folderName}/products.json`)
     // j'écoute le changement sur le curseur de prix
     inputPrix.addEventListener("change", () => {
       // je change le texte du prix avec la valeur du curseur ( MDN - textContent permet de modifié le texte)
-      textePrix.textContent = "(" + inputPrix.value + " €"
+      textePrix.textContent = "(" + inputPrix.value + " €)"
       // je filtre le tableau products pour garder uniquement les produits
       // dont le prix est inférieur ou égal à la valeur choisie
       let tabPrix = products.filter(p => p.price <= inputPrix.value)
@@ -129,7 +130,6 @@ fetch(`data/${folderName}/products.json`)
       })
 
     })
-
 
     // j'écoute le clic directement sur la section 
     section.addEventListener("click", (event) => {
