@@ -7,6 +7,13 @@ fetch(`data/${folderName}/products.json`)
     console.log(data)
     products = data.products
 
+
+    // je mets à jour le compteur de favoris dès le chargement de la page
+    let compteur = document.getElementById("favorites-count")
+    if (compteur) {
+      compteur.textContent = numberOfItems()
+    }
+
     // Ecrivez ici le code à exécuter pour afficher les produits dans la page HTML
     // je vais chercher ma section dans le document
     let section = document.querySelector("#productsContainer")
@@ -116,17 +123,12 @@ fetch(`data/${folderName}/products.json`)
       section.innerHTML = ""
       // pour chaque produit filtré de mon tableau
       // j'appelle createProductCard et j'ajoute la carte dans la section
+      // MDN - forEach parcourt le tableau et insertAdjacentHTML("beforeend", ...) transforme la string en HTML pour l'ajouter à la fin dans la section (sans tout recharger)
       tabPrix.forEach(p => {
         section.insertAdjacentHTML("beforeend", createProductCard(p))
       })
 
     })
-
-
-
-
-
-
 
 
     // j'écoute le clic directement sur la section 
@@ -137,6 +139,25 @@ fetch(`data/${folderName}/products.json`)
       if (bouton) {
         let carte = bouton.closest(".product-card")
         carte.classList.toggle("is-favorite")
+
+        // je recupere l'id du produit depuis l'attribut data-id de la carte
+        let productId = Number(carte.dataset.id)
+
+        // je verifie si le produit est déjà dans le local Storage
+        if (findItem(productId).length > 0) {
+          // si oui retire le produits des favoris
+          removeItem(productId)
+        }
+        else {
+          // sinon, je récupère l'objet complet du smartphone dans products et je l'ajoute
+          let produitComplet = products.find(p => p.id === productId)
+          addItem(produitComplet)
+        }
+        // je remets à jour le compteur immédiatement
+        let compteur = document.getElementById("favorites-count")
+        if (compteur) {
+          compteur.textContent = numberOfItems()
+        }
       }
     })
 
@@ -145,17 +166,18 @@ fetch(`data/${folderName}/products.json`)
 
 
 
-
-
-
-
-
-
 // Rôle : crée le code HTML d'une carte produit complete
 // Paramètre : product, un objet => un smartphone
 // Retour : la chaîne HTML de la carte
 function createProductCard(product) {
-  let template = `<article class="product-card">
+  // je verifie si ce produit est déjà enregirste dans mes favoris 
+  let isFavorite = findItem(product.id).length > 0
+  // si oui j'ajoute la class is favorite dès la creation de la carte
+  let classeFavori = isFavorite ? "is-favorite" : ""
+
+
+
+  let template = `<article class="product-card ${classeFavori}" data-id="${product.id}">
           <a href="product.html?id=${product.id}" class="product-link">
             <div class="product-image">
               <img src="${product.thumbnail}" alt="${product.title}, vue de face">
@@ -182,3 +204,56 @@ function createProductCard(product) {
 
   return template
 }
+
+
+
+
+// je crée un tableau vide 
+
+
+// Role : Ajoute un élément dans le localStorage à la clé favorites
+// Paramètre : item (Object) - Le produit complet à ajouter
+// Retour : Aucun 
+function addItem(item) {
+  // je récupère la liste actuelle des favoris
+  let items = getItems()
+  // j'ajoute le nouveau produit dans le tableau
+  items.push(item)
+  // je transforme le tableau en texte JSON et je le sauvegarde dans le navigateur
+  localStorage.setItem("favorites", JSON.stringify(items))
+}
+
+// Role : récupère la liste des elements stockés dans le localStorage a la clé favorites
+// Parametre : aucun
+// Retour : un tableau contenant les éléments stockés, ou un tableau vide 
+function getItems() {
+  // je récupère le texte dans localStorage, je le retransforme en tableau JS (ou tableau vide si rien n'est enregistré)
+  return JSON.parse(localStorage.getItem("favorites")) || []
+}
+
+// Role : supprime du panier l'element correspondant à l'identifiant fourni
+// Parametre : id (number) - l'identifiant de l'element à supprimer 
+// Retour : aucun
+function removeItem(id) {
+  let items = getItems()
+  let newItems = items.filter(item => item.id !== id)
+  localStorage.setItem("favorites", JSON.stringify(newItems))
+}
+
+// Role : Recherche un item connaissant son identifiant
+// Parametre : id (number) - l'identifiant de l'element recherché
+// Retour : l'element correspondant (vide si aucun resulat)
+function findItem(id) {
+  let item = getItems()
+  return item.filter(i => { return i.id === id })
+}
+
+// Role : retourn le nombre d'element présents dans le localStorage a la clé favorites
+// Parametre : aucun
+// Retour : Number - le nombre total d'elements dans le localStorage 
+function numberOfItems() {
+  return getItems().length
+}
+
+
+
