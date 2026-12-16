@@ -109,7 +109,7 @@ fetch(`data/${folderName}/products.json`)
       textePrix.textContent = "(" + inputPrix.value + " €"
       // je filtre le tableau products pour garder uniquement les produits
       // dont le prix est inférieur ou égal à la valeur choisie
-      let tabPrix = products.filter(p => price <= inputPrix.value)
+      let tabPrix = products.filter(p => p.price <= inputPrix.value)
 
 
       // je vide la section HTML avant d'afficher les résultats
